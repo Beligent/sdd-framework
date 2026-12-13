@@ -1,8 +1,5 @@
 # Node.js
 
-Canonical source: `skills/sdd-implement/references/technology/nodejs.md`.
-Packaged copies must match this source.
-
 Identify the supported Node.js versions, package manager/lockfile, module format,
 server framework, TypeScript build path and existing validation scripts. Preserve
 these choices unless their change is explicitly part of the approved work.

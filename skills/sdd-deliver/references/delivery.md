@@ -1,7 +1,5 @@
 # Delivery rules
 
-Canonical source: `skills/sdd-deliver/references/delivery.md`.
-
 Delivery changes Git state for exactly one change, and only on the
 `sdd-deliver` command. It never implements, fixes or re-verifies behavior.
 

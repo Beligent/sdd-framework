@@ -123,7 +123,8 @@ export async function planInstall(sourceRoot: string, projectRoot: string, optio
   if (!blockers.length) {
     for (const skillRoot of [...new Set(hosts.map((host) => hostTargets[host].skills))]) {
       for (const skill of skills) {
-        const packaged = await files(path.join(sourceRoot, 'skills', skill));
+        // PACKAGED.json records repository sources for maintainers; hosts never need it.
+        const packaged = (await files(path.join(sourceRoot, 'skills', skill))).filter((file) => file !== 'PACKAGED.json');
         for (const file of packaged) await add(`${skillRoot}/${skill}/${file}`, 'managed', await readFile(path.join(sourceRoot, 'skills', skill, file)));
         for (const file of await files(path.join(root, skillRoot, skill))) if (!packaged.includes(file)) await add(`${skillRoot}/${skill}/${file}`, 'managed', undefined);
       }

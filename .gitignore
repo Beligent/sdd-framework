@@ -4,4 +4,4 @@ dist/
 coverage/
 *.tgz
 .eslintcache
-MAINTAINING.private.md
+README.private.md

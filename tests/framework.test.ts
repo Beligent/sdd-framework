@@ -454,7 +454,7 @@ describe('CLI', () => {
   it('prints version and returns expected usage/unknown-command exit codes', () => {
     const version = cli(['version']);
     expect(version.status).toBe(0);
-    expect(version.stdout.trim()).toBe('1.0.3');
+    expect(version.stdout.trim()).toBe('1.0.4');
     expect(cli(['unknown']).status).toBe(2);
     expect(cli(['validate', '--unknown']).status).toBe(2);
     expect(cli(['validate', '--since', 'main']).status).toBe(2);
@@ -591,6 +591,8 @@ describe('host installation', () => {
     expect(await readFile(path.join(project, '.sdd/beligent/guidance/python.md'))).toEqual(await readFile(path.join(root, 'skills/sdd-implement/references/technology/python.md')));
     expect(await fileExists(path.join(project, '.sdd/beligent/guidance/engineering.md'))).toBe(false);
     expect(await fileExists(path.join(project, '.sdd/beligent/guidance/nextjs.md'))).toBe(false);
+    for (const skill of skills) expect(await fileExists(path.join(project, target.skills, skill, 'PACKAGED.json'))).toBe(false);
+    for (const file of [...await markdownFilesForTest(path.join(project, target.skills)), ...await markdownFilesForTest(path.join(project, '.sdd/beligent/guidance'))]) expect(await readFile(file, 'utf8')).not.toMatch(/Canonical source|Packaged copies|PACKAGED\.json/);
     const config = JSON.parse(await readFile(path.join(project, '.sdd/beligent/config.json'), 'utf8')) as ProjectConfig;
     expect(validateConfig(config)).toEqual([]);
     expect(config.hosts).toEqual([host]);
@@ -608,6 +610,7 @@ describe('host installation', () => {
     await writeFile(skillFile, 'locally edited skill');
     await writeFile(engineering, 'locally edited guidance');
     await writeFile(path.join(project, '.agents/skills/sdd-implement/references/implementation.md'), 'file from an earlier package');
+    await writeFile(path.join(project, '.agents/skills/sdd-implement/PACKAGED.json'), '{}\n');
     await writeFile(path.join(project, '.sdd/beligent/guidance/engineering.md'), 'guidance from an earlier version');
     const owned = {
       '.sdd/beligent/config.json': `${JSON.stringify({ ...minimal, stacks: ['python'], checks: [{ id: 'unit', command: 'npm test', paths: ['**'] }] }, null, 2)}\n`,
@@ -624,7 +627,7 @@ describe('host installation', () => {
     expect(plan.notes.join(' ')).toContain('still holds engineering.md from an earlier version');
     expect(await readFile(path.join(project, '.sdd/beligent/guidance/engineering.md'), 'utf8')).toBe('guidance from an earlier version');
     const actions = Object.fromEntries(plan.entries.map((entry) => [entry.path, entry.action]));
-    expect(actions).toMatchObject({ '.agents/skills/sdd-implement/SKILL.md': 'replace', '.sdd/beligent/guidance/python.md': 'replace', '.agents/skills/sdd-implement/references/implementation.md': 'remove', 'AGENTS.md': 'replace-section', '.sdd/beligent/config.json': 'keep' });
+    expect(actions).toMatchObject({ '.agents/skills/sdd-implement/SKILL.md': 'replace', '.sdd/beligent/guidance/python.md': 'replace', '.agents/skills/sdd-implement/references/implementation.md': 'remove', '.agents/skills/sdd-implement/PACKAGED.json': 'remove', 'AGENTS.md': 'replace-section', '.sdd/beligent/config.json': 'keep' });
     expect(await readFile(skillFile)).toEqual(await readFile(path.join(root, 'skills/sdd-implement/SKILL.md')));
     expect(await readFile(engineering)).toEqual(await readFile(path.join(root, 'skills/sdd-implement/references/technology/python.md')));
     expect(await fileExists(path.join(project, '.agents/skills/sdd-implement/references/implementation.md'))).toBe(false);

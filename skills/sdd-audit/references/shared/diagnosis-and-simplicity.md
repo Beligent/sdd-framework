@@ -1,9 +1,5 @@
 # Diagnosis and simplicity contract
 
-Canonical source:
-`skills/sdd-audit/references/shared/diagnosis-and-simplicity.md`. Packaged copies
-let the skills apply one contract without duplicating it.
-
 ## Diagnosis boundary
 
 Use diagnosis when explicitly requested, the cause is unclear, evidence

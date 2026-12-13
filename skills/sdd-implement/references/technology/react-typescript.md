@@ -1,8 +1,5 @@
 # React and TypeScript
 
-Canonical source: `skills/sdd-implement/references/technology/react-typescript.md`.
-Packaged copies must match this source.
-
 Apply to selected React/TypeScript work. Inspect installed versions, rendering
 environment, existing state/data libraries, compiler settings and test scripts.
 These recommendations do not authorize migrating the application or changing its

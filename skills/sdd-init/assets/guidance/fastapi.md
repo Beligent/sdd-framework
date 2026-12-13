@@ -1,8 +1,5 @@
 # FastAPI
 
-Canonical source: `skills/sdd-implement/references/technology/fastapi.md`.
-Packaged copies must match this source.
-
 Combine with the Python guide. Inspect installed FastAPI, Pydantic and Starlette
 versions, existing router/dependency structure, runtime/lifespan configuration,
 and the API's documented contract. Do not migrate framework/model versions or

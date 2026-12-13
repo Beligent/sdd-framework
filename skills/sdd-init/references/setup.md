@@ -1,8 +1,8 @@
 # Host installation and setup
 
-Canonical source: `skills/sdd-init/references/setup.md`. The deterministic
-installer in the framework CLI applies the mechanical writes; `sdd-init` inspects
-the project, proposes configuration and adoption choices, and runs the installer.
+The deterministic installer in the framework CLI applies the mechanical writes;
+`sdd-init` inspects the project, proposes configuration and adoption choices, and
+runs the installer.
 There is no application scaffolder or workflow runtime.
 
 ```sh

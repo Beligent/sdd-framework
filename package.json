@@ -1,6 +1,6 @@
 {
   "name": "@beligent/sdd-framework",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A lightweight engineering playbook for AI coding assistants: define, implement, test, review and deliver changes with Agent Skills.",
   "license": "MIT",
   "private": false,

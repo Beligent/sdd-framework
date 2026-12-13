@@ -1,7 +1,5 @@
 # Ticket contract
 
-Canonical source: `skills/sdd-define/references/records.md`.
-
 The ticket is the only record. `sdd validate` checks every rule marked
 *validated*; the developer judges whether the requirements capture the intent.
 

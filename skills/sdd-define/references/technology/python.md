@@ -1,8 +1,5 @@
 # Python
 
-Canonical source: `skills/sdd-implement/references/technology/python.md`.
-Packaged copies must match this source.
-
 Identify supported Python versions, packaging/dependency configuration, import
 layout, environment tooling and existing checks. Use that environment and
 lock/constraint practice; do not replace the project's package manager, formatter

@@ -1,8 +1,5 @@
 # Next.js
 
-Canonical source: `skills/sdd-implement/references/technology/nextjs.md`.
-Packaged copies must match this source.
-
 Combine with the React/TypeScript guide when applicable. First identify the
 installed Next.js version, App Router versus Pages Router, runtime constraints,
 and the project's rendering/data strategy. Do not migrate routers or copy cache

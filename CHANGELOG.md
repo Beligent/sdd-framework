@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4
+
+- Installed skills and stack guides no longer carry maintainer notes: the
+  "Canonical source" lines pointing at framework repository paths are gone, and
+  `PACKAGED.json` is no longer copied into a project. Re-run
+  `sdd install --apply` to refresh the files; it removes any copied
+  `PACKAGED.json`.
+
 ## 1.0.3
 
 - A prompt without a command is ordinary work, even after a command in the same

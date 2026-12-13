@@ -1,7 +1,7 @@
 # Engineering standards
 
-Canonical source: `skills/sdd-implement/references/engineering.md`. It applies
-inside framework commands; without a command only the selected stack guides apply.
+These standards apply inside framework commands; without a command only the
+selected stack guides apply.
 
 Apply the [shared contract](shared/governance.md) for activation, scope and trust,
 [testing](testing.md) for checks and evidence, [review](review.md) before handoff

@@ -1,7 +1,5 @@
 # Shared framework contract
 
-Canonical source: `skills/sdd-define/references/shared/governance.md`.
-
 Beligent's SDD framework supports development; it is not a mandatory route. The developer owns
 the feature, its completeness and its acceptance. A ticket describes only the
 subset of work an AI agent does inside that feature.

@@ -118,9 +118,8 @@ npx @beligent/sdd-framework install --host codex --stack nextjs --apply  # write
 npx @beligent/sdd-framework install --host codex,claude-code --stack python,fastapi,nextjs,react-typescript,nodejs --apply
 ```
 
-Install, reinstall and upgrade are the same command. To upgrade, ask npx for the
-newest version explicitly: `npx @beligent/sdd-framework@latest install --apply`.
-You can also install the CLI globally with `npm install -g @beligent/sdd-framework`
+Install, reinstall and update are the same command; see
+[Update an installed project](#update-an-installed-project). You can also install the CLI globally with `npm install -g @beligent/sdd-framework`
 and run `sdd install …`.
 
 - `--host`: one or more of `codex`, `claude-code`, `github-copilot`,
@@ -129,6 +128,27 @@ and run `sdd install …`.
   `fastapi`; select only the stacks the project uses.
 - `--name`: project name for a new config (default: the directory name).
 - Without `--host` and `--stack`, the values in the existing config are reused.
+
+### Update an installed project
+
+Run the latest version from the project root. Without `--host` and `--stack`,
+it reuses the ones in your config:
+
+```sh
+npx @beligent/sdd-framework@latest install          # dry run: review what changes
+npx @beligent/sdd-framework@latest install --apply  # write it
+npx @beligent/sdd-framework@latest validate         # check config and tickets against the new version
+```
+
+Keep `@latest`: plain `npx @beligent/sdd-framework` may reuse an older
+downloaded copy. With a global install, run
+`npm install -g @beligent/sdd-framework@latest`, then `sdd install --apply`.
+
+The update replaces the managed skill folders, the selected stack guides and
+the Beligent SDD section of your instruction files. Your config, tickets, your
+own guidance files and the rest of `AGENTS.md` are kept. Start a new assistant
+session so it loads the new skills, then commit the updated files. The
+[changelog](CHANGELOG.md) lists what changed in each version.
 
 ### What install writes
 
